@@ -1,22 +1,18 @@
-# 344. Reverse String — Documentation - Leetcode Question
+# 344. Reverse String — Stack Solution Documentation - Leetcode
 
 ## Problem Description
 
 Write a function that reverses a string.
 
-The input is provided as an array of characters `s`.
+The input string is provided as a list of characters `s`.
 
-The string must be reversed **in-place**, meaning:
-
-* You must modify the original array directly
-* You cannot create another large array
-* Extra memory usage must be `O(1)`
+The string must be reversed by modifying the original list in-place.
 
 ---
 
 # Function Definition
 
-```python id="6sqnzd"
+```python id="zq0w6g"
 class Solution:
     def reverseString(self, s: List[str]) -> None:
 ```
@@ -25,9 +21,9 @@ class Solution:
 
 # Parameters
 
-| Parameter | Type        | Description                                  |
-| --------- | ----------- | -------------------------------------------- |
-| `s`       | `List[str]` | A list of characters representing the string |
+| Parameter | Type        | Description                                |
+| --------- | ----------- | ------------------------------------------ |
+| `s`       | `List[str]` | A list containing characters of the string |
 
 ---
 
@@ -35,7 +31,31 @@ class Solution:
 
 | Return Type | Description                                                          |
 | ----------- | -------------------------------------------------------------------- |
-| `None`      | The function modifies the list in-place and does not return anything |
+| `None`      | The function modifies the list directly and does not return anything |
+
+---
+
+# Stack Solution
+
+```python id="q92sdt"
+class Solution:
+    def reverseString(self, s: List[str]) -> None:
+        """
+        Do not return anything, modify s in-place instead.
+        """
+
+        # Create an empty stack
+        stack = []
+
+        # Push all characters into the stack
+        for i in s:
+            stack.append(i)
+
+        # Pop characters from the stack
+        # and place them back into the list
+        for i in range(len(s)):
+            s[i] = stack.pop()
+```
 
 ---
 
@@ -43,13 +63,13 @@ class Solution:
 
 ## Input
 
-```python id="0k6gnk"
+```python id="tgh3ql"
 s = ["h","e","l","l","o"]
 ```
 
 ## Output
 
-```python id="wwz1rm"
+```python id="odjlwm"
 ["o","l","l","e","h"]
 ```
 
@@ -59,39 +79,14 @@ s = ["h","e","l","l","o"]
 
 ## Input
 
-```python id="zbbmjv"
+```python id="d2w9jl"
 s = ["H","a","n","n","a","h"]
 ```
 
 ## Output
 
-```python id="cck1os"
+```python id="c1e1y4"
 ["h","a","n","n","a","H"]
-```
-
----
-
-# Solution Using Two Pointers
-
-```python id="u84ut5"
-class Solution:
-    def reverseString(self, s: List[str]) -> None:
-
-        # Pointer starting from the beginning
-        left = 0
-
-        # Pointer starting from the end
-        right = len(s) - 1
-
-        # Continue until pointers meet
-        while left < right:
-
-            # Swap characters
-            s[left], s[right] = s[right], s[left]
-
-            # Move pointers
-            left += 1
-            right -= 1
 ```
 
 ---
@@ -100,129 +95,153 @@ class Solution:
 
 ## Initial List
 
-```python id="y7v8d2"
+```python id="1qst4z"
 ["h","e","l","l","o"]
 ```
 
-### Step 1
+---
 
-Swap:
+## Step 1: Push Characters Into Stack
 
-```python id="gk9g9i"
-"h" ↔ "o"
+```python id="3chfxj"
+stack = ["h", "e", "l", "l", "o"]
+```
+
+A stack follows the **Last In, First Out (LIFO)** rule.
+
+The last item added is removed first.
+
+---
+
+## Step 2: Pop Characters Back Into the List
+
+### First Pop
+
+```python id="4v93og"
+stack.pop() → "o"
 ```
 
 List becomes:
 
-```python id="f8k9dz"
-["o","e","l","l","h"]
+```python id="p8gcq0"
+["o","e","l","l","o"]
 ```
 
 ---
 
-### Step 2
+### Second Pop
 
-Swap:
-
-```python id="lmccp7"
-"e" ↔ "l"
+```python id="p5myx4"
+stack.pop() → "l"
 ```
 
 List becomes:
 
-```python id="s8fx8q"
-["o","l","l","e","h"]
+```python id="4x9r4f"
+["o","l","l","l","o"]
 ```
 
 ---
 
-### Step 3
+### Continue Until Stack Is Empty
 
-Pointers meet → Stop.
+Final list:
 
-Final result:
-
-```python id="0z7d4d"
+```python id="0ekxgf"
 ["o","l","l","e","h"]
-```
-
----
-
-# Why Use Two Pointers?
-
-The two-pointer approach:
-
-* Uses constant extra memory
-* Reverses the list efficiently
-* Swaps elements directly inside the original array
-
-This satisfies the requirement:
-
-```python id="rqx3x6"
-O(1) extra memory
 ```
 
 ---
 
 # Important Concepts
 
-## In-Place Modification
+## What Is a Stack?
 
-Instead of creating a new list:
+A stack is a data structure that follows:
 
-```python id="r6gk5v"
-new_list = s[::-1]
+```python id="9sdd0l"
+Last In, First Out (LIFO)
 ```
 
-we modify the original list directly.
+Example:
+
+```python id="yqarfh"
+stack = []
+
+stack.append("a")
+stack.append("b")
+stack.append("c")
+```
+
+Stack becomes:
+
+```python id="vtv7gu"
+["a", "b", "c"]
+```
+
+Removing elements:
+
+```python id="hax3fb"
+stack.pop()  # removes "c"
+```
 
 ---
 
-## Swapping Elements
+# Why Does This Reverse the String?
 
-Python allows swapping in one line:
+The last character added to the stack is removed first.
 
-```python id="0b8nhd"
-s[left], s[right] = s[right], s[left]
+Example:
+
+```python id="ryv2c4"
+["h","e","l","l","o"]
 ```
 
----
+Characters are removed in this order:
 
-## Two Pointer Technique
-
-One pointer starts at the beginning:
-
-```python id="0u5f2y"
-left = 0
+```python id="wzjlwm"
+"o", "l", "l", "e", "h"
 ```
 
-Another starts at the end:
-
-```python id="53gdf7"
-right = len(s) - 1
-```
-
-Both move toward the center.
+This naturally reverses the string.
 
 ---
 
 # Time Complexity
 
-The algorithm visits each character once.
+## Time Complexity
 
-* **Time Complexity:** `O(n)`
-* **Space Complexity:** `O(1)`
+```python id="7brt3n"
+O(n)
+```
 
-Where `n` is the length of the string.
+* One loop to push elements
+* One loop to pop elements
 
 ---
 
-# Alternative Solution Using Built-In Function
+## Space Complexity
 
-```python id="qpr7ic"
-class Solution:
-    def reverseString(self, s: List[str]) -> None:
-        s.reverse()
+```python id="1jlwm9"
+O(n)
 ```
 
-This is shorter, but interviewers often prefer the manual two-pointer solution.
+Because an additional stack is used to store characters.
+
+---
+
+# Note About the Problem Requirement
+
+The original problem asks for:
+
+```python id="pgt4o6"
+O(1) extra memory
+```
+
+The stack solution uses extra memory:
+
+```python id="0nl0fx"
+O(n)
+```
+
+So while this solution works correctly, the two-pointer approach is more optimal for this problem.
